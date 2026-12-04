@@ -200,7 +200,7 @@ herdr plugin link "$PWD"
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
-shellcheck scripts/*.sh
+shellcheck scripts/*.sh docs/make-images .github/actions/release-build/*.sh
 ```
 
 `docs/make-images` makes the images of this README with VHS (`brew install vhs`): a demo folder with 2 git projects, a herdr snapshot of example and the screens of its panes. With `OMNIBAR_DEMO=<folder>`, the omnibar reads them, and asks nothing to herdr.
@@ -223,7 +223,17 @@ sidebar_order = ["~", "~/Workspace/owpac", "~/Workspace/keplair", "git", "other"
 
 ## Release
 
-Each push to `main` updates the pull request "chore: release YYYY.M.N": it writes the version and the section of `CHANGELOG.md` (git-cliff). The workflow release-merge merges it each day at 19:00 UTC, if all the checks pass: convert it to a draft to stop it. After the merge, the workflow release tags the commit, builds the binaries for Linux and macOS (x86_64 and aarch64), and publishes the release with their `SHA256SUMS`. A GitHub App opens and merges the pull request: its events start the checks, like the events of a person.
+A release comes from the pull request "chore: release YYYY.M.N". The reusable workflows of [owpac/actions](https://github.com/owpac/actions) do the release. The workflows `release-pr`, `release-merge` and `release` of this repository call them at a pinned commit. A GitHub App opens and merges the pull request: its events start the checks, like the events of a person.
+
+1. After each push to `main`, and each day, the workflow `release-pr` looks for commits after the last release. If it finds commits, it writes the next version in `VERSION`, `herdr-plugin.toml`, `Cargo.toml` and `Cargo.lock`. [git-cliff](https://git-cliff.org) writes all of `CHANGELOG.md` again, from the release tags and the conventional commits.
+2. The workflow pushes the branch `release`, and opens or updates its pull request.
+3. In this pull request, the workflow `release` builds the binaries for Linux and macOS (`x86_64` and `aarch64`) with the action `.github/actions/release-build`. It writes `SHA256SUMS`, and keeps these files as a candidate. A commit that changes only the documentation keeps the candidate, with no new build.
+4. Merge this pull request to release, or let the workflow `release-merge` merge it each day at 19:00 UTC. `release-merge` merges only if all the checks pass and if the pull request is on the head of `main`. To stop the releases, convert the pull request to a draft. `main` gets the version: the marketplace of herdr.dev shows it.
+
+   Merge the pull request yourself only when it is on the head of `main`. If `main` has a newer commit, wait for `release-pr`: it updates the pull request. If not, and if the newer commit changes a file of the build, the release commit gets a different key, and the release finds no candidate.
+5. The workflow `release` pushes the tag on the release commit. Then it publishes the files of the candidate in the GitHub release of the tag, with no new build.
+
+If a release does not complete, read [Recover a failed release](https://github.com/owpac/actions#recover-a-failed-release) of owpac/actions.
 
 ## License
 

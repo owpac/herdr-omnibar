@@ -13,6 +13,11 @@
 #   herdr-omnibar-<os>-<arch>   os: linux or macos, arch: x86_64 or aarch64
 #   SHA256SUMS                  "<sha256>  <file name>" for each binary
 #
+# The workflow pushes the tag with the token of the GitHub App. GitHub refuses a tag of
+# GITHUB_TOKEN if a commit on main after the release commit changes a workflow file. The App needs
+# the permission Workflows (read and write). The repository needs the variable
+# RELEASE_APP_CLIENT_ID and the secret RELEASE_APP_PRIVATE_KEY, like the workflow release-pr.
+#
 # Do not add a concurrency block: the reusable workflow has its own groups.
 name: release
 
@@ -65,4 +70,7 @@ jobs:
         scripts/install.sh
         .github/dependabot.yml
         .github/workflows/ci.yml
+      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
       runner-x64: ${{ vars.RUNNER_X64 || 'ubuntu-24.04' }}
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

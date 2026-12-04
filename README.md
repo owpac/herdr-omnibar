@@ -231,7 +231,7 @@ A release comes from the pull request "chore: release YYYY.M.N". The reusable wo
 4. Merge this pull request to release, or let the workflow `release-merge` merge it each day at 19:00 UTC. `release-merge` merges only if all the checks pass and if the pull request is on the head of `main`. To stop the releases, convert the pull request to a draft. `main` gets the version: the marketplace of herdr.dev shows it.
 
    Merge the pull request yourself only when it is on the head of `main`. If `main` has a newer commit, wait for `release-pr`: it updates the pull request. If not, and if the newer commit changes a file of the build, the release commit gets a different key, and the release finds no candidate.
-5. The workflow `release` pushes the tag on the release commit. Then it publishes the files of the candidate in the GitHub release of the tag, with no new build.
+5. The workflow `release` pushes the tag on the release commit, with the token of the App. Then it publishes the files of the candidate in the GitHub release of the tag, with no new build.
 
 If a release does not complete, read [Recover a failed release](https://github.com/owpac/actions#recover-a-failed-release) of owpac/actions.
 

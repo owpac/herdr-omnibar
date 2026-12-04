@@ -2,37 +2,43 @@
 
 The changes of each release of herdr-omnibar. The workflow release-pr writes this file.
 
-## [2026.11.12](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.12) - 2026-11-21
+## [v2026.12.1](https://github.com/owpac/herdr-omnibar/releases/tag/2026.12.1)
+
+### Build and CI
+
+- release with the workflows of owpac/actions, and Dependabot each week ([#36](https://github.com/owpac/herdr-omnibar/pull/36))
+
+## [v2026.11.12](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.12)
 
 ### Features
 
 - the row new workspace comes after the open workspaces ([#33](https://github.com/owpac/herdr-omnibar/pull/33))
 
-## [2026.11.11](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.11) - 2026-11-15
+## [v2026.11.11](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.11)
 
 ### Features
 
 - the herdr shortcuts of the omnibar work in the open popup ([#31](https://github.com/owpac/herdr-omnibar/pull/31))
 
-## [2026.11.10](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.10) - 2026-11-14
+## [v2026.11.10](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.10)
 
 ### Bug fixes
 
 - with a query, all the agents go in one group sorted by score ([#29](https://github.com/owpac/herdr-omnibar/pull/29))
 
-## [2026.11.9](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.9) - 2026-11-14
+## [v2026.11.9](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.9)
 
 ### Bug fixes
 
 - the tab position, not the creation counter, gives the default name and the order ([#27](https://github.com/owpac/herdr-omnibar/pull/27))
 
-## [2026.11.8](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.8) - 2026-11-14
+## [v2026.11.8](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.8)
 
 ### Features
 
 - the agents go in 4 groups by status: Needs you, Done, Working, Idle ([#25](https://github.com/owpac/herdr-omnibar/pull/25))
 
-## [2026.11.7](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.7) - 2026-11-14
+## [v2026.11.7](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.7)
 
 ### Bug fixes
 
@@ -42,7 +48,7 @@ The changes of each release of herdr-omnibar. The workflow release-pr writes thi
 
 - the cleanups of the overall review of #15 to #20 ([#23](https://github.com/owpac/herdr-omnibar/pull/23))
 
-## [2026.11.6](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.6) - 2026-11-14
+## [v2026.11.6](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.6)
 
 ### Features
 
@@ -56,13 +62,13 @@ The changes of each release of herdr-omnibar. The workflow release-pr writes thi
 
 - the columns of the list stay at their place ([#15](https://github.com/owpac/herdr-omnibar/pull/15))
 
-## [2026.11.5](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.5) - 2026-11-13
+## [v2026.11.5](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.5)
 
 ### Bug fixes
 
 - the watcher follows the active version that herdr gives ([#12](https://github.com/owpac/herdr-omnibar/pull/12))
 
-## [2026.11.4](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.4) - 2026-11-13
+## [v2026.11.4](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.4)
 
 ### Features
 
@@ -72,19 +78,19 @@ The changes of each release of herdr-omnibar. The workflow release-pr writes thi
 
 - a shorter placeholder in the filter Worktrees, and new images of the README ([#11](https://github.com/owpac/herdr-omnibar/pull/11))
 
-## [2026.11.3](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.3) - 2026-11-13
+## [v2026.11.3](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.3)
 
 ### Documentation
 
 - the header of install.sh gives the 2 commits that can download the release binary ([#7](https://github.com/owpac/herdr-omnibar/pull/7))
 
-## [2026.11.2](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.2) - 2026-11-12
+## [v2026.11.2](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.2)
 
 ### Bug fixes
 
 - install.sh downloads the release binary when the checkout is the commit of the tag ([#5](https://github.com/owpac/herdr-omnibar/pull/5))
 
-## [2026.11.1](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.1) - 2026-11-12
+## [v2026.11.1](https://github.com/owpac/herdr-omnibar/releases/tag/2026.11.1)
 
 ### Features
 
@@ -160,3 +166,4 @@ The changes of each release of herdr-omnibar. The workflow release-pr writes thi
 ### Build and CI
 
 - the checks, the release pull request and the release of the binaries, like herdr-worktrunk
+- **deps:** bump jdx/mise-action ([#1](https://github.com/owpac/herdr-omnibar/pull/1))

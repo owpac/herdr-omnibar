@@ -2,6 +2,13 @@
 
 The changes of each release of herdr-omnibar. The workflow release-pr writes this file.
 
+## [v2026.12.2](https://github.com/owpac/herdr-omnibar/releases/tag/2026.12.2)
+
+### Build and CI
+
+- **deps:** bump the owpac group across 1 directory with 3 updates ([#38](https://github.com/owpac/herdr-omnibar/pull/38))
+- push the release tag with the token of the App ([#40](https://github.com/owpac/herdr-omnibar/pull/40))
+
 ## [v2026.12.1](https://github.com/owpac/herdr-omnibar/releases/tag/2026.12.1)
 
 ### Build and CI

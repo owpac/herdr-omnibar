@@ -60,6 +60,7 @@ jobs:
         docs/
         LICENSE
         .gitignore
+        .worktreeinclude
         herdr-plugin.toml
         scripts/install.sh
         .github/dependabot.yml
